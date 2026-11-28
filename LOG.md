@@ -198,3 +198,4 @@
 | 2026-11-28 06:38 | update | Uber Engineering 講義、全圖與 session 指標 | [[2026-11-23-HOW-UBER-EVALS-1-MILLION-AGENT-SKILL-INVOCATIONS-A-MONTH]] | AI | 0 | 5 |
 | 2026-11-28 06:50 | update | Claude Ship 與 Anthropic 工程審查對讀 | [[2026-11-23-INTRODUCING-CLAUDE-SHIP]] | AI | 0 | 4 |
 | 2026-11-29 06:43 | ingest | Addy Osmani 與 ChatGPT 分享討論 | [[2026-11-03-CRITICAL-THINKING-WHEN-AGENTS-DO-THE-WORK]] | AI | 3 | 3 |
+| 2026-11-29 06:59 | ingest | AI Engineer 與 AI懶人報 EP495 | [[2026-11-22-BUILD-THE-WORKSHOP-BEFORE-THE-SOFTWARE-FACTORY]] | AI | 3 | 3 |

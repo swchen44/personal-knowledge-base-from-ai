@@ -357,6 +357,7 @@ Jerry 的影片於 2026-11-25 發布，片長 10:43，說明欄標示動畫與 A
 - [[2025-12-29-SKILLSBENCH-AGENT-SKILL-USE-BENCHMARK-CODE-ANALYSIS]]，研究有／無 skill 對照與獨立環境。
 - [[2026-11-12-THE-HOME-REPO-PATTERN-MULTI-REPO-AGENT-WORKFLOW]]，共用入口、專案規則與宿主實際接入。
 - [[2026-11-23-INTRODUCING-CLAUDE-SHIP]] — 用歷史 PR 評估政策誤放行與每次有效修正的成本。
+- [[2026-11-22-BUILD-THE-WORKSHOP-BEFORE-THE-SOFTWARE-FACTORY]] — 從 Pi 的工作軌跡對照人工介入、品質與維護成本。
 
 ## 知識層次分析（Bloom's Taxonomy Analysis）
 

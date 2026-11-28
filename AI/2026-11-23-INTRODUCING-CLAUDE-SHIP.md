@@ -197,6 +197,7 @@ flowchart TD
 - [[2026-10-15-HOW-THE-CLAUDE-CODE-TEAM-DOES-CODE-REVIEW]] — 追到產品發表前的工程流程，以及團隊為何保留多層檢查。
 - [[2026-04-09-ANTHROPIC-SHIPPED-THREE-OF-FIVE-HARNESS-LAYERS]] — 對照執行、約束與驗證各自該由誰負責。
 - [[2026-11-23-HOW-UBER-EVALS-1-MILLION-AGENT-SKILL-INVOCATIONS-A-MONTH]] — 把影子決策錯誤收進可重播的迴歸樣本。
+- [[2026-11-22-BUILD-THE-WORKSHOP-BEFORE-THE-SOFTWARE-FACTORY]] — 從 Pi 的工作軌跡對照人工介入、品質與維護成本。
 
 ## 知識層次分析（Bloom's Taxonomy Analysis）
 
