@@ -387,6 +387,7 @@ Before handing off, record:
 - [[2026-04-24-MATT-POCOCK-AI-CODING-WORKFLOW-FULL-WALKTHROUGH]]：較早的完整操作研究，可與本片與使用者階段對照閱讀。
 - [[2026-10-15-HOW-THE-CLAUDE-CODE-TEAM-DOES-CODE-REVIEW]]：補足 V-model 交付端的獨立審查、風險核准、合併佇列與事故評測；區分原文制度、影片解釋及未實測建議。
 - [[2026-11-18-AGENTIC-V-MODEL-OBSERVABILITY-HITL-AND-SHARED-KNOWLEDGE]] — 延伸閱讀：用 V-model、工單證據與人時／token 比較三套 AI 流程，以及共用知識的取捨。
+- [[2026-11-03-CRITICAL-THINKING-WHEN-AGENTS-DO-THE-WORK]] — 從認知委派追問驗收證據與維護者的判斷責任。
 
 ## 知識層次分析（Bloom's Taxonomy Analysis）
 

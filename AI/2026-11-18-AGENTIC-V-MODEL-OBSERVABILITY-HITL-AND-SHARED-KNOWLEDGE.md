@@ -335,6 +335,7 @@ flowchart TD
 - [[2026-11-12-THE-HOME-REPO-PATTERN-MULTI-REPO-AGENT-WORKFLOW]] — 共用入口、工具，及多 repo 原始資料的歸屬。
 - [[2026-11-04-WHY-AI-MAKES-YOU-100X-FASTER-BUT-NOT-YOUR-COMPANY]] — 從 Basis 的行為規格與 trace 評估推進到團隊尺度。
 - [[2023-07-10-CONTINUOUS-OBSERVABILITY-SHEDDING-LIGHT-ON-CICD-PIPELINES]] — 對照既有 CI/CD 可觀測性和失敗回饋。
+- [[2026-11-03-CRITICAL-THINKING-WHEN-AGENTS-DO-THE-WORK]] — 從認知委派追問驗收證據與維護者的判斷責任。
 
 ## 知識層次分析（Bloom's Taxonomy Analysis）
 

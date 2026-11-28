@@ -2,6 +2,7 @@
 📚 Personal knowledge base — articles, videos, and research notes curated with AI. Obsidian-compatible with tags, links, and knowledge graph support.
 
 ## 📌 Recent Notes
+- [Agent 接手工作後的批判思考](./AI/2026-11-03-CRITICAL-THINKING-WHEN-AGENTS-DO-THE-WORK.md) — Addy Osmani 原文節譯與 V-Model 討論，含九項交付資訊、七個候選指標與重複扣款反例。
 - [Claude Ship 與 ARCP 的 PR 交接流程](./AI/2026-11-23-INTRODUCING-CLAUDE-SHIP.md) — Claude Ship 操作、Anthropic 內部審查的收斂指標，以及 ARCP 逐版本交接與去重練習。
 - [《仁愛路宮鬥戲》：華語、英文配音與繁中字幕對照](./AI/2026-11-26-RENAI-AVENUE-PALACE-DRAMA-BILINGUAL-VIDEO-NOTES.md)：AI 宮廷短劇分鏡、Threads 華語與繁中字幕、YouTube 英文配音對照及雙語驗收方法。
 - [Uber 如何評估每月逾百萬次 Agent Skill 呼叫](./AI/2026-11-23-HOW-UBER-EVALS-1-MILLION-AGENT-SKILL-INVOCATIONS-A-MONTH.md)：Uber skill 市集、規格與執行軌跡、有／無盲測、Code Mode 和 papercut 回報。 附封面與 16 張原圖導讀、12 項指標的 Codex／Claude Code 欄位與實作練習，以及 sys-assistant 驗收清單。
