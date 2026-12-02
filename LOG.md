@@ -199,3 +199,4 @@
 | 2026-11-28 06:50 | update | Claude Ship 與 Anthropic 工程審查對讀 | [[2026-11-23-INTRODUCING-CLAUDE-SHIP]] | AI | 0 | 4 |
 | 2026-11-29 06:43 | ingest | Addy Osmani 與 ChatGPT 分享討論 | [[2026-11-03-CRITICAL-THINKING-WHEN-AGENTS-DO-THE-WORK]] | AI | 3 | 3 |
 | 2026-11-29 06:59 | ingest | AI Engineer 與 AI懶人報 EP495 | [[2026-11-22-BUILD-THE-WORKSHOP-BEFORE-THE-SOFTWARE-FACTORY]] | AI | 3 | 3 |
+| 2026-12-03 07:22 | ingest | https://www.youtube.com/watch?v=WT2x3-9Vags | [[2026-12-02-FABLE-5-2-CLAUDE-PROMPTING-GUIDE-8-KEY-POINTS]] | AI | 3 | 3 |

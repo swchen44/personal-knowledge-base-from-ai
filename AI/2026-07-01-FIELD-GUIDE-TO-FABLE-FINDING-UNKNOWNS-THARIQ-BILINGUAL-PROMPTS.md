@@ -267,6 +267,7 @@ Thariq 的配套頁面（thariqs.github.io）為六招提供了 11 個實際產�
 - [[2026-05-01-GOOGLE-WHITEPAPER-NEW-SDLC-VIBE-CODING-TO-AGENTIC-ENGINEERING]] — Google 白皮書指出「規格品質是新瓶頸」——Thariq 的找未知六招正是攻這個瓶頸的提示詞工法。
 
 ---
+- [[2026-12-02-FABLE-5-2-CLAUDE-PROMPTING-GUIDE-8-KEY-POINTS]] — 搭配 Fable 的提問範例，從釐清需求走到驗收。
 
 ## 知識層次分析（Bloom's Taxonomy Analysis）
 

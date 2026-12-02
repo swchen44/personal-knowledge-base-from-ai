@@ -343,6 +343,7 @@ python3 ../../skill/scripts/compare.py example-run/as-tool/results baseline-t01-
 - [[2026-11-18-AGENTIC-V-MODEL-OBSERVABILITY-HITL-AND-SHARED-KNOWLEDGE]] — 對照第二課 Google Cloud 退款案例、人的審查與時間量測。
 - [[2026-07-19-AGENT-HARNESS-VS-LOOP-VS-GRAPH-ENGINEERING-THREE-LAYERS]] — 對照工具迴圈、外層 graph 和執行邊界。
 - [[2026-10-22-SKILL-TO-SKILL-DELEGATION-CLAUDE-CODE-CODEX-WORKAROUNDS-AND-EVIDENCE]] — 對照 Skill 按需載入及跨工具的組合限制。
+- [[2026-12-02-FABLE-5-2-CLAUDE-PROMPTING-GUIDE-8-KEY-POINTS]] — 比較分派子代理與主代理直接完成的成本。
 
 ## 知識層次分析（Bloom's Taxonomy Analysis）
 
