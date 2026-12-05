@@ -92,3 +92,4 @@
 | [[2026-11-03-CRITICAL-THINKING-WHEN-AGENTS-DO-THE-WORK]] | Addy Osmani 原文節譯與 V-Model 討論，含九項交付資訊、七個候選指標與重複扣款反例。 | 2026-11-03 |
 | [[2026-11-22-BUILD-THE-WORKSHOP-BEFORE-THE-SOFTWARE-FACTORY]] | Armin Ronacher 原講譯讀，對照《AI 懶人報》的工坊三問、維護數據與長任務設計。 | 2026-11-22 |
 | [[2026-12-02-FABLE-5-2-CLAUDE-PROMPTING-GUIDE-8-KEY-POINTS]] | 八個交辦情境、提示詞與官方數據校對。 | 2026-12-02 |
+| [[2026-12-02-YOUR-AMBITION-IS-YOUR-AGENTS-BOTTLENECK]] | Addy Osmani 英文原文、繁中譯文與 19 張原圖圖解；估期 ÷30、停止條件與 `agent-ambition` skill。 | 2026-12-02 |
