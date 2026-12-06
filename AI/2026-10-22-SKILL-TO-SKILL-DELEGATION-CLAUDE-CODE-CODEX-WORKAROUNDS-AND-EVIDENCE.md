@@ -105,6 +105,24 @@ flowchart LR
 
 官方文件列出使用者入口語法：Claude `/B`、Codex CLI／IDE `$B`。**Codex 的跨宿主建議**是讓父文件點名 B，再依實際註冊名稱與宿主機制載入；此建議也參考 Matt repo 的呼叫約定，尚未做跨宿主驗證。[Matt 呼叫約定](https://github.com/mattpocock/skills/blob/5beb35b040e3de97e54fa9e386d7e42d15c295c2/.agents/invocation.md)
 
+### 2.1 跨宿主設定對照：`raise-ai-ceiling` 的明確與自主選用
+
+以下比較的是同一份 `SKILL.md` 在不同宿主的入口與「是否出現在模型可自行選用清單」；它不等於已驗證 A→B 的父子 Skill 委派。`skills/` 是本 repo 的知識庫目錄，不是各宿主都會自動掃描的安裝目錄。
+
+| 宿主 | 可接受的 Skill 來源／目前個人安裝 | 關閉模型自主選用 | 使用者明確觸發 | `agents/openai.yaml` | 判定與注意事項 |
+| --- | --- | --- | --- | --- | --- |
+| Claude Code | `.claude/skills/`；依安裝方式也可使用相容目錄 | `disable-model-invocation: true` | `/raise-ai-ceiling` | 不讀取 | 目前 `SKILL.md` 格式可用；保留 user-only 入口。 |
+| Codex | `~/.agents/skills/` 或 repo 的 `.agents/skills/` | `policy.allow_implicit_invocation: false` | `$raise-ai-ceiling` | 讀取 | `SKILL.md` 的 `disable-model-invocation` 與 `openai.yaml` 的 policy 應維持一致。 |
+| OpenCode | `~/.agents/skills/` 相容目錄；repo 內通常是 `.opencode/skills/`、`.agents/skills/` | `disable-model-invocation: true`；等同 `metadata.opencode/autoinvoke: false` | `@raise-ai-ceiling` | 不讀取 | 目前寫法可用；`openai.yaml` 不影響 OpenCode。若只放在 repo 的 `skills/`，需另加 `opencode.json` 的 `skills` 路徑。 |
+| OMP | `~/.agents/skills/`；也可由 OMP provider／custom directory 發現 | 將 `disable-model-invocation` 正規化為隱藏／不列入模型清單 | `/skill:raise-ai-ceiling` | 不讀取 | 目前寫法可用；隱藏不等於停用，仍可明確呼叫。`skills.enableSkillCommands` 必須開啟才能使用 slash 入口。 |
+
+**結論：** 目前的 `SKILL.md` 已是可攜格式：`name`、`description` 與 `disable-model-invocation: true` 可被 Claude Code、Codex、OpenCode、OMP 使用。Codex 額外需要 `agents/openai.yaml`；OpenCode 與 OMP 不會使用這個檔案。真正需要分開處理的是「安裝／發現路徑」，不是 Skill 正文。
+
+**目前語意：** 四個宿主都應解讀為「模型不可自行選用，但使用者可以明確啟動」。若改成允許模型自主選用，需同步移除或關閉各宿主的限制，並重新測試誤觸發、漏觸發及 A→B 委派；不能只改 description 就宣稱已支援父流程來源限制。
+
+來源：[OpenCode Skills 官方文件](https://opencode.ai/docs/skills)、[Codex Skills 官方文件](https://learn.chatgpt.com/docs/build-skills)、[OMP Skills runtime 說明](omp://skills.md)。
+
+
 ### 3. 別人實際怎麼做
 
 #### 3.1 Matt repo 原始檔：人類入口 A，共用方法 B
@@ -384,6 +402,7 @@ flowchart TD
 
 - [Claude Code：Skills 官方文件](https://code.claude.com/docs/en/skills)
 - [Codex：Build skills 官方文件](https://learn.chatgpt.com/docs/build-skills)
+- [OpenCode：Skills 官方文件](https://opencode.ai/docs/skills)
 - [Claude Code：Skill activated event](https://code.claude.com/docs/en/monitoring-usage#skill-activated-event)
 - [Matt skills：固定版本 invocation 約定](https://github.com/mattpocock/skills/blob/5beb35b040e3de97e54fa9e386d7e42d15c295c2/.agents/invocation.md)
 - [Matt skills：固定版本 Skill mechanics](https://github.com/mattpocock/skills/blob/5beb35b040e3de97e54fa9e386d7e42d15c295c2/skills/productivity/writing-for-agents/SKILL-MECHANICS.md)
