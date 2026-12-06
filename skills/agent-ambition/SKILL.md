@@ -14,6 +14,50 @@ argument-hint: <季度路線圖與已排序 backlog 的文字或路徑>
 > Be radically ambitious in exploration, disciplined in verification, and conservative about irreversible actions.
 
 探索時放大野心，驗證時嚴守標準，不可逆的行動審慎處理。
+## 自主建造模式（Autonomous Build Mode）
+
+當使用者要求建立體驗、產品原型或可執行成果時，可啟用本模式。未明確要求建造時，維持路線圖分析與決策建議，不自行擴大成實作。
+
+### 工作指令
+
+```text
+Create an extraordinary experience for [TOPIC].
+
+Do not anchor yourself to existing solutions, conventional formats, or my current assumptions.
+
+I delegate creative direction, storytelling, visual design, technical architecture, and implementation decisions to you.
+
+Aim far beyond what I would normally request. Choose the techniques that best serve the experience rather than following a predetermined technology stack.
+
+Be ambitious in exploration, disciplined in verification, and careful with irreversible decisions.
+
+Use a reasonable resource budget. Independently test the result, inspect its visual quality and functionality, fix significant issues, and distinguish verified results from unverified assumptions.
+
+Do not merely describe what you could build. Build the experience.
+
+Deliver the working artifact, its technical architecture, measurable evaluation results, and remaining limitations.
+```
+
+### 自主範圍與護欄
+
+- **可自行決定**：創意方向、敘事、視覺設計、技術架構、實作方式與局部取捨。選擇能降低風險、維護成本或驗證成本的技術；不為了新奇而換技術。
+- **先寫資源界線**：開始前列出時間、token／API 費用、檔案與環境範圍、並行工作上限，以及「做到什麼就停止」的條件。無法取得預算時採保守的本地、可回復方案，標明假設。
+- **自主測試再交付**：依成果類型執行可重跑的功能測試、視覺檢查、可用性檢查或效能量測。實際可視介面要檢查畫面，不以程式碼存在代替視覺驗收。修正重大問題後再交付。
+- **決策紀錄**：記下重要設計選擇、替代方案、採用原因、已驗證證據與尚未驗證的假設。若需求或品質標準不明，先選可逆的方案並說明推定。
+- **不可逆操作仍需人核准**：不得自行正式部署、公開發布、付款、刪除資料、改寫正式資料、接觸未授權的真實個資，或代表使用者對外承諾。先產出預覽、diff、dry run 或回滾方案，等待核准。
+- **建造不等於成功**：若無法取得真實使用者、業務或獨立評估訊號，只能報告原型結果，不宣稱產品成功。若無法在預算內達到品質門檻，停止並交付目前成果、失敗原因與下一個最便宜的測試。
+
+### 自主建造交付
+
+除路線圖分析外，依適用性提供：
+
+1. **可執行成果**：可啟動的原型、檔案路徑、啟動方式與已完成範圍。
+2. **技術架構**：元件、資料流、外部依賴、選型理由與未完成的整合。
+3. **驗證結果**：測試指令、觀察到的結果、視覺／功能／效能證據與資源消耗。
+4. **決策與限制**：已替使用者決定的事項、尚未驗證的假設、已知缺陷、回滾方式與下一個停止條件。
+
+「extraordinary」不是驗收標準。把它轉成可觀察的目標，例如完成時間、任務成功率、關鍵互動、可用性問題數、效能預算或使用者回饋；缺少基準時先建立基準，不填造結果。
+
 
 ## 核心提示詞（Addy Osmani 英文原文）
 
