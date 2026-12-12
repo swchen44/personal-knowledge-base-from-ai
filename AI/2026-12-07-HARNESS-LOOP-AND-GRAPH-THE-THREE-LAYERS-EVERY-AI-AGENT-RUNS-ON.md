@@ -496,6 +496,22 @@ flowchart LR
 | 契約與路由錯位 | 01 15 | 路徑與分支沒有綁死在契約與內容特徵上 |
 | 共享與並行衝突 | 06 13 14 16 | 身分、依賴、副作用、所有權沒有 isolation |
 
+**16 項故障矩陣（X 軸＝akari 的三層；Y 軸＝omp 的根因五叢；每項恰好落一格）**
+
+| 根因＼層 | Harness（空間） | Loop（時間） | Graph（並行／結構） |
+| --- | --- | --- | --- |
+| 狀態與脈絡管理 | 02 TOOL FLOOD · 03 LOST DECISION · 05 STALE RULE | — | — |
+| 驗證器失效 | 04 BLIND SENSOR | 07 PREMATURE DONE · 10 REWARD HACKING · 11 GENEROUS JUDGE | — |
+| 無收斂與預算上限 | — | 08 SPINNING · 09 OSCILLATION · 12 RUNAWAY BUDGET | — |
+| 契約與路由錯位 | 01 WRONG FILES | — | 15 WRONG ROUTE |
+| 共享與並行衝突 | 06 SHARED MACHINE LEAK | — | 13 FALSE DEPENDENCY · 14 DUPLICATE SIDE EFFECT · 16 OVERLAPPING WORKERS |
+
+**矩陣讀法**
+
+- 15 格中 8 格非空、7 格是空的，且每個根因叢只落在 1–2 層：失敗有結構性的集中出處——分析時可先認根因叢、再推該查哪一層。
+- 空格本身也是資訊：Graph 層沒有「無收斂」型失敗（預算 cap 是 loop／harness 的職責）；Loop 層沒有「狀態與脈絡」型（context 由 harness 管）；「契約與路由錯位」橫跨 Harness↔Graph（契約檔與 router 都是結構面）。
+- 用法（例如標注 1000 條失敗 log）：每條 log 標 (層, 根因) → 填入此矩陣計數 → 數量高的格子＝優先改善項；可再乘每次失敗的平均 cost 得到「成本×次數」排序。五叢就是標注時的檢核清單，三層就是分診台。
+
 **逐步偵測落地（omp 補充；欄位對應作者七欄 trace：contract／context loaded／tool calls／checks／retries／cost／result）**
 
 | # | 故障 | 自動偵測訊號（看哪個 trace 欄位） |
