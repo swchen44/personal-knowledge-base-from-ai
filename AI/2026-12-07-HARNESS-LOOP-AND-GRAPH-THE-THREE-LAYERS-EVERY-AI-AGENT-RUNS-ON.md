@@ -496,15 +496,15 @@ flowchart LR
 | 契約與路由錯位 | 01 15 | 路徑與分支沒有綁死在契約與內容特徵上 |
 | 共享與並行衝突 | 06 13 14 16 | 身分、依賴、副作用、所有權沒有 isolation |
 
-**16 項故障矩陣（X 軸＝akari 的三層；Y 軸＝omp 的根因五叢；每項恰好落一格）**
+**16 項故障矩陣（X 軸＝akari 的三層，依巢狀由外而內 harness⊃graph⊃loop；Y 軸＝omp 的根因五叢；每項恰好落一格。注意：原文故障編號順序是 Harness→Loop→Graph，與此處欄序不同）**
 
-| 根因＼層 | Harness（空間） | Loop（時間） | Graph（並行／結構） |
+| 根因＼層 | Harness（空間） | Graph（並行／結構） | Loop（時間） |
 | --- | --- | --- | --- |
 | 狀態與脈絡管理 | 02 TOOL FLOOD · 03 LOST DECISION · 05 STALE RULE | — | — |
-| 驗證器失效 | 04 BLIND SENSOR | 07 PREMATURE DONE · 10 REWARD HACKING · 11 GENEROUS JUDGE | — |
-| 無收斂與預算上限 | — | 08 SPINNING · 09 OSCILLATION · 12 RUNAWAY BUDGET | — |
-| 契約與路由錯位 | 01 WRONG FILES | — | 15 WRONG ROUTE |
-| 共享與並行衝突 | 06 SHARED MACHINE LEAK | — | 13 FALSE DEPENDENCY · 14 DUPLICATE SIDE EFFECT · 16 OVERLAPPING WORKERS |
+| 驗證器失效 | 04 BLIND SENSOR | — | 07 PREMATURE DONE · 10 REWARD HACKING · 11 GENEROUS JUDGE |
+| 無收斂與預算上限 | — | — | 08 SPINNING · 09 OSCILLATION · 12 RUNAWAY BUDGET |
+| 契約與路由錯位 | 01 WRONG FILES | 15 WRONG ROUTE | — |
+| 共享與並行衝突 | 06 SHARED MACHINE LEAK | 13 FALSE DEPENDENCY · 14 DUPLICATE SIDE EFFECT · 16 OVERLAPPING WORKERS | — |
 
 **矩陣讀法**
 

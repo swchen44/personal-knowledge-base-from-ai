@@ -206,3 +206,4 @@
 | 2026-12-13 07:27 | update | §9 故障目錄補上原文 16 項三行明細（see/trace/fix）與中英對照 | [[2026-12-07-HARNESS-LOOP-AND-GRAPH-THE-THREE-LAYERS-EVERY-AI-AGENT-RUNS-ON]] | AI | 3 | 5 |
 | 2026-12-13 07:31 | update | §9 新增「根因分類與偵測落地（omp 補充）」：用途宣稱、根因五叢、16 項自動偵測訊號表、收集優先級 | [[2026-12-07-HARNESS-LOOP-AND-GRAPH-THE-THREE-LAYERS-EVERY-AI-AGENT-RUNS-ON]] | AI | 3 | 5 |
 | 2026-12-13 07:40 | update | §9 新增 16 項故障矩陣（X＝三層×Y＝根因五叢）與讀法：可用於大量失敗 log 的計數分診 | [[2026-12-07-HARNESS-LOOP-AND-GRAPH-THE-THREE-LAYERS-EVERY-AI-AGENT-RUNS-ON]] | AI | 3 | 5 |
+| 2026-12-13 07:44 | update | §9 故障矩陣欄序改為巢狀順序 Harness→Graph→Loop（原文編號序為 Harness→Loop→Graph，已加註） | [[2026-12-07-HARNESS-LOOP-AND-GRAPH-THE-THREE-LAYERS-EVERY-AI-AGENT-RUNS-ON]] | AI | 2 | 5 |
