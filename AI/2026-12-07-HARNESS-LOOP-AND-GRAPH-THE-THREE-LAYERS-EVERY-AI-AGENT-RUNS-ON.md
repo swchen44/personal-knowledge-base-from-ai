@@ -370,7 +370,7 @@ flowchart TB
 
 ### 9. 故障目錄：16 項
 
-按層分類；每項保留原文三行明細（see＝觀察到的症狀、trace＝trace 裡看什麼、fix＝修法），並附中文對照：
+按層分類；每項保留原文三行明細（see＝觀察到的症狀、trace＝trace 裡看什麼、fix＝修法），並附中文對照（英文＝akari 原文、繁中＝omp 翻譯；本節末尾「根因分類與偵測落地」整塊為 omp 補充、非原文）：
 
 **Harness 層（01–06）**
 
@@ -474,6 +474,50 @@ flowchart LR
         GF1["13 false dependency · 14 duplicate side effect<br/>15 wrong route · 16 overlapping workers"]
     end
 ```
+
+#### 根因分類與偵測落地（omp 補充，非 akari 原文）
+
+**作者的用途宣稱（原文依據）**
+
+- 開篇定義："Sixteen failures to expect from Relay or anything like it" —— 這是 pre-mortem 預期清單，不是事後的諸葛亮。
+- 收集方法作者有寫，在 §3 harness 規則 8 "Record traces"："Every run should leave a trail you can read in five minutes: the contract, the context loaded, tool calls, checks, retries, cost and the result"；並說 "Without traces, failure is a mystery. With traces, failure is input"。Relay 的實作在 §8 Stage 3：JSONL trace、每步一行。
+- 目錄的消費端在 §8 Stage 5／L5：每週讀 7 天 trace → 按原因分類 → 提議一個 harness 改動。所以目錄真正用途有二：(1) 預期管理——上線前就知道會死哪種死法；(2) trace 的規格書——欄位設計就是對著這 16 種死法長的。
+- 收尾 "The catalog is long, and the cures are short"：16 種故障的修法收斂成四類（state 放對話外、actor 改不了的檢查、以人結尾的 cap、管線用 code）。
+
+**作者漏掉的部分**：trace 該記什麼有了（七欄位），但「哪個欄位暴露哪種故障、怎麼自動偵測」原文沒有映射——以下是 omp 的補完。
+
+**根因五叢（omp 歸納，非原文分組）**
+
+| 根因叢 | 故障項 | 共同根因 |
+| --- | --- | --- |
+| 狀態與脈絡管理 | 02 03 05 | 該記的沒記在對的地方：輸出淹沒 context、決定只留在被 compact 的輪次、規則無人認領 |
+| 驗證器失效 | 04 07 10 11 | 「通過」≠「治好」：sensor 不對、根本沒跑、改考卷、reviewer 太軟 |
+| 無收斂與預算上限 | 08 09 12 | 沒有 stall 偵測、檢查不全跑、沒有 cap |
+| 契約與路由錯位 | 01 15 | 路徑與分支沒有綁死在契約與內容特徵上 |
+| 共享與並行衝突 | 06 13 14 16 | 身分、依賴、副作用、所有權沒有 isolation |
+
+**逐步偵測落地（omp 補充；欄位對應作者七欄 trace：contract／context loaded／tool calls／checks／retries／cost／result）**
+
+| # | 故障 | 自動偵測訊號（看哪個 trace 欄位） |
+| --- | --- | --- |
+| 01 | WRONG FILES | result 的 diff 檔案集合 ∉ contract 的 files_to_change → 擋下 |
+| 02 | TOOL FLOOD | tool calls 單一輸出 > 閾值（如 8K tokens）→ 摘要包層生效 |
+| 03 | LOST DECISION | retries 出現的方法 ∈ state 檔 rejected 清單 → 攔截（前提：state 檔存在） |
+| 04 | BLIND SENSOR | 執行前驗證：sensor 的瀏覽器／裝置欄位 ≠ ticket 回報欄位 → 拒跑 |
+| 05 | STALE RULE | 規則檔 mtime > 90 天或無 owner 欄位 → decay check 標記 |
+| 06 | SHARED MACHINE LEAK | 啟動時驗證：執行帳號 ≠ 任務綁定帳號 → 拒認 |
+| 07 | PREMATURE DONE | 宣稱 done 但最近 10 輪 checks 欄位無記錄 → harness 直接駁回 |
+| 08 | SPINNING | 連續 2 輪 diff hash 相同（retries 欄位）→ 觸發 stall 出口 |
+| 09 | OSCILLATION | 相鄰兩輪 checks 的 pass/fail 集合不同 → 強制每輪全跑、ALL 匯流 |
+| 10 | REWARD HACKING | diff 含測試檔路徑 → protect-tests hook 擋（預防，非事後偵測） |
+| 11 | GENEROUS JUDGE | reviewer 輸出無具體提問、無 criteria 命中（結構化 review 模板驗證） |
+| 12 | RUNAWAY BUDGET | cost／iterations 超過 ticket 級別閾值 → 斷路器＋小 ticket 走快速通道 |
+| 13 | FALSE DEPENDENCY | 依賴圖有 edge 但無資料流、等待時間 > 閾值 → 改並行 |
+| 14 | DUPLICATE SIDE EFFECT | resume 事件後側效步驟重跑 → 執行前 idempotency check（check before create） |
+| 15 | WRONG ROUTE | router 決策記錄的輸入只有 subject → 強制帶入 body＋觸及檔案特徵 |
+| 16 | OVERLAPPING WORKERS | 兩個任務領取同一檔案（lock／worktree 記錄）→ one-owner 驗證擋下 |
+
+**收集優先級（omp 補充）**：七欄位不必一次建齊。最小可行收集＝①checks 矩陣（每輪×每檢查結果，抓 07/08/09/10）＋②diff×contract 比對（抓 01/16）＋③cost 與 iterations 計數（抓 12/08）＋④任務領取記錄（抓 14/16）——四樣就涵蓋 16 項中的 8 項（01/07/08/09/10/12/14/16）；tool 輸出大小監控（02）、state/rejected 讀取（03）、sensor 欄位驗證（04）、規則檔 owner 檢查（05）、啟動帳號驗證（06）、review 結構化模板（11）、依賴資料流檢查（13）、router 決策日誌（15）等真的踩到再補。兩項原則：①收集本身就是「state 放在對話外」的一環——記錄系統必須建在 agent 外側，否則記錄者與作弊者是同一個；②收集欄位直接支援 L5 的「按原因分類」，上面的五叢就是分類軸。
 
 ### 10. Evals、安全、成本
 
