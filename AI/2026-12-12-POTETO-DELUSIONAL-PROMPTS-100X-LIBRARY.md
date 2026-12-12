@@ -194,3 +194,7 @@ i lack the vocabulary to describe what i want
 3. tabish 實測樣本小（4 個函式、單模型、各 2 次跑），186x 不可推廣到真實大型程式碼庫。
 4. X 原帖無法直接抓取，四條 prompt 依賴鏡像站逐字轉錄（鏡像站自稱非官方、與作者無關聯）。
 5. 魚皮影片標題「7 條頂級提示詞」的完整清單無法從字幕完整復原，本筆記只收字幕中明確出現的內容。
+
+## 相關連結（Related）
+
+- [[2026-12-07-HARNESS-LOOP-AND-GRAPH-THE-THREE-LAYERS-EVERY-AI-AGENT-RUNS-ON]] — akari 文章兩處引用 Lauren Tan（10/17 驗證順序、12/7 factory 之爭），本筆記收她的 prompt 方法學，該筆記收她的方法學所在的工程框架，互為鏡像。

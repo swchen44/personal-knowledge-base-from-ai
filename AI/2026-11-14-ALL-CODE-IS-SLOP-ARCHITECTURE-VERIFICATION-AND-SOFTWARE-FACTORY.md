@@ -169,6 +169,7 @@ PR 和 revert 數字不能直接相乘宣稱某期間一定有 55 次 revert：�
 - [[2026-10-20-PSTACK-C-FREERTOS-LINUX-DRIVER-APPLICABILITY]] — Lauren 原版 pstack 與第三方移植版、嵌入式驗證邊界。
 - [[2026-10-15-HOW-THE-CLAUDE-CODE-TEAM-DOES-CODE-REVIEW]] — Anthropic 多層防線、人工核准與 review 收斂。
 - [[2026-10-26-GENERAL-CODE-REVIEW-WORKFLOWS-CODEX-CLAUDE-CODE]] — 可遷移的獨立 review 與證據任務包。
+- [[2026-12-07-HARNESS-LOOP-AND-GRAPH-THE-THREE-LAYERS-EVERY-AI-AGENT-RUNS-ON]] — akari 文章引用的驗證順序（codebase 改善＞型別與測試＞文字規則＞人工審查）出自本場演講，可對讀「規則變基礎設施」的完整論述。
 
 ## 知識層次分析（Bloom's Taxonomy Analysis）
 

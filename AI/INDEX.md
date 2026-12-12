@@ -94,3 +94,4 @@
 | [[2026-12-02-FABLE-5-2-CLAUDE-PROMPTING-GUIDE-8-KEY-POINTS]] | 八個交辦情境、提示詞與官方數據校對。 | 2026-12-02 |
 | [[2026-12-02-YOUR-AMBITION-IS-YOUR-AGENTS-BOTTLENECK]] | Addy Osmani 英文原文、繁中譯文與 19 張原圖圖解；估期 ÷30、停止條件與 `agent-ambition` skill。 | 2026-12-02 |
 | [[2026-12-12-POTETO-DELUSIONAL-PROMPTS-100X-LIBRARY]] | 土豆姐 4 條 delusional prompts 與對齊/擴張/驗收三類指示庫，含 GrokBot 直播六結論、186x 第三方實測與社群正反意見；方法未實測。 | 2026-12-12 |
+| [[2026-12-07-HARNESS-LOOP-AND-GRAPH-THE-THREE-LAYERS-EVERY-AI-AGENT-RUNS-ON]] | akari 的 X 長文整理三層工程框架：harness/loop/graph 的職責邊界、L0–L5 loop 階梯、16 項故障目錄、Relay 五階段 Build 與 ship-first checklist。 | 2026-12-07 |
