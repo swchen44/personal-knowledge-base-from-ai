@@ -2,6 +2,7 @@
 📚 Personal knowledge base — articles, videos, and research notes curated with AI. Obsidian-compatible with tags, links, and knowledge graph support.
 
 ## 📌 Recent Notes
+- [土豆姐的癡人說夢指示庫：對齊、擴張、驗收](./AI/2026-12-12-POTETO-DELUSIONAL-PROMPTS-100X-LIBRARY.md) — 4 條原始提示詞、三類指示庫各附何時使用與場景、GrokBot 直播六結論、186x 第三方實測與社群分歧；成效未實測。
 - [你的野心，就是 AI 代理的瓶頸](./AI/2026-12-02-YOUR-AMBITION-IS-YOUR-AGENTS-BOTTLENECK.md) — 英文原文、繁中譯文、19 張原圖及文字圖解；附 [agent-ambition skill](./skills/agent-ambition/SKILL.md)。
 - [Claude Fable 5.2 怎麼下指令？八個重點與可直接套用的提示詞](./AI/2026-12-02-FABLE-5-2-CLAUDE-PROMPTING-GUIDE-8-KEY-POINTS.md) — 長任務、核准與交接提示詞。
 - [先蓋工坊，再蓋軟體工廠](./AI/2026-11-22-BUILD-THE-WORKSHOP-BEFORE-THE-SOFTWARE-FACTORY.md) — Armin Ronacher 原講譯讀，對照《AI 懶人報》的工坊三問、維護數據與長任務設計。

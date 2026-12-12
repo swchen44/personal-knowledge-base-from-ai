@@ -200,3 +200,4 @@
 | 2026-11-29 06:43 | ingest | Addy Osmani 與 ChatGPT 分享討論 | [[2026-11-03-CRITICAL-THINKING-WHEN-AGENTS-DO-THE-WORK]] | AI | 3 | 3 |
 | 2026-11-29 06:59 | ingest | AI Engineer 與 AI懶人報 EP495 | [[2026-11-22-BUILD-THE-WORKSHOP-BEFORE-THE-SOFTWARE-FACTORY]] | AI | 3 | 3 |
 | 2026-12-03 07:22 | ingest | https://www.youtube.com/watch?v=WT2x3-9Vags | [[2026-12-02-FABLE-5-2-CLAUDE-PROMPTING-GUIDE-8-KEY-POINTS]] | AI | 3 | 3 |
+| 2026-12-12 23:27 | ingest | x.com/poteto/status/2126754224843473374 + poteto.fyi + YouTube EscFsAS1x94/sbfKoBxDlRA + last30days engine | [[2026-12-12-POTETO-DELUSIONAL-PROMPTS-100X-LIBRARY]] | AI | 3 | 5 |
