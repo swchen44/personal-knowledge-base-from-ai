@@ -203,3 +203,4 @@
 | 2026-12-12 23:27 | ingest | x.com/poteto/status/2126754224843473374 + poteto.fyi + YouTube EscFsAS1x94/sbfKoBxDlRA + last30days engine | [[2026-12-12-POTETO-DELUSIONAL-PROMPTS-100X-LIBRARY]] | AI | 3 | 5 |
 | 2026-12-13 06:45 | ingest | x.com/i/article/2129790390777548800（akarixbt） | [[2026-12-07-HARNESS-LOOP-AND-GRAPH-THE-THREE-LAYERS-EVERY-AI-AGENT-RUNS-ON]] | AI | 3 | 5 |
 | 2026-12-13 07:12 | update | 補上原文 16 張圖與 13 個 mermaid 重繪 | [[2026-12-07-HARNESS-LOOP-AND-GRAPH-THE-THREE-LAYERS-EVERY-AI-AGENT-RUNS-ON]] | AI | 3 | 5 |
+| 2026-12-13 07:27 | update | §9 故障目錄補上原文 16 項三行明細（see/trace/fix）與中英對照 | [[2026-12-07-HARNESS-LOOP-AND-GRAPH-THE-THREE-LAYERS-EVERY-AI-AGENT-RUNS-ON]] | AI | 3 | 5 |
