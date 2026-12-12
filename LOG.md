@@ -202,3 +202,4 @@
 | 2026-12-03 07:22 | ingest | https://www.youtube.com/watch?v=WT2x3-9Vags | [[2026-12-02-FABLE-5-2-CLAUDE-PROMPTING-GUIDE-8-KEY-POINTS]] | AI | 3 | 3 |
 | 2026-12-12 23:27 | ingest | x.com/poteto/status/2126754224843473374 + poteto.fyi + YouTube EscFsAS1x94/sbfKoBxDlRA + last30days engine | [[2026-12-12-POTETO-DELUSIONAL-PROMPTS-100X-LIBRARY]] | AI | 3 | 5 |
 | 2026-12-13 06:45 | ingest | x.com/i/article/2129790390777548800（akarixbt） | [[2026-12-07-HARNESS-LOOP-AND-GRAPH-THE-THREE-LAYERS-EVERY-AI-AGENT-RUNS-ON]] | AI | 3 | 5 |
+| 2026-12-13 07:12 | update | 補上原文 16 張圖與 13 個 mermaid 重繪 | [[2026-12-07-HARNESS-LOOP-AND-GRAPH-THE-THREE-LAYERS-EVERY-AI-AGENT-RUNS-ON]] | AI | 3 | 5 |
