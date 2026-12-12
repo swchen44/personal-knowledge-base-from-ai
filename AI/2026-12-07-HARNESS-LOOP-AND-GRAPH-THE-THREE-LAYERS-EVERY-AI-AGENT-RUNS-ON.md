@@ -370,13 +370,93 @@ flowchart TB
 
 ### 9. 故障目錄：16 項
 
-按層分類，每項一行（原文格式）：
+按層分類；每項保留原文三行明細（see＝觀察到的症狀、trace＝trace 裡看什麼、fix＝修法），並附中文對照：
 
-**Harness 層（01–06）**：01 WRONG FILES（改契約外檔案）／02 TOOL FLOOD（輸出淹沒真錯誤）／03 LOST DECISION（compaction 後重做決定）／04 BLIND SENSOR（用錯引擎看不到 bug）／05 STALE RULE（舊規則擋新模型）／06 SHARED MACHINE LEAK（多 agent 共用 workspace 互踩）。
+**Harness 層（01–06）**
 
-**Loop 層（07–12）**：07 PREMATURE DONE（沒證據宣佈完成）／08 SPINNING（原地轉）／09 OSCILLATION（來回改同一段）／10 REWARD HACKING（改驗收不是改問題）／11 GENEROUS JUDGE（evaluator 太軟）／12 RUNAWAY BUDGET（沒有上限的 retry）。
+**01 WRONG FILES（改錯檔案）**
+- see: the diff touches src/billing for an export bug — export bug 的 diff 動到了 src/billing
+- trace: an early grep returned 40 files, the agent took the first match — 早前的 grep 回傳 40 個檔案，agent 取了第一個結果
+- fix: a map, paths in the contract, path rules — 地圖、契約裡寫死路徑、路徑規則
 
-**Graph 層（13–16）**：13 FALSE DEPENDENCY（edge 傳了用不到的東西）／14 DUPLICATE SIDE EFFECT（resume 後 redo 已做的事）／15 WRONG ROUTE（router 選錯分支）／16 OVERLAPPING WORKERS（兩個 worker 認領同一步）。
+**02 TOOL FLOOD（工具輸出淹沒）**
+- see: quality drops right after the first test run — 第一次跑完測試後品質立刻下降
+- trace: one tool result of 60K tokens — 單一工具結果高達 60K tokens
+- fix: a summarizing wrapper, a size cap, errors on one line — 摘要包層、大小上限、錯誤壓在一行
+
+**03 LOST DECISION（決定遺失）**
+- see: the agent retries an approach the reviewer rejected — agent 重試了已被 reviewer 駁回的方案
+- trace: the rejection only exists in turns that were compacted — 駁回記錄只留在已被 compact 的輪次裡
+- fix: a state file with a "rejected" list, read at every step — state 檔含「rejected」清單，每一步都讀取
+
+**04 BLIND SENSOR（盲感測器）**
+- see: "fixed", and the customer says it is still broken — 宣稱「修好了」，客戶卻說還是壞的
+- trace: the tests ran in Chromium, the bug is in Safari — 測試跑在 Chromium，bug 在 Safari
+- fix: the sensor matches the report: right browser, right device — 感測器對應投報內容：對的瀏覽器、對的裝置
+
+**05 STALE RULE（過時規則）**
+- see: the agent follows a convention the team dropped months ago — agent 遵循團隊幾月前就丟棄的慣例
+- trace: the rule came from a nested AGENTS.md nobody owns — 規則來自沒人負責的巢狀 AGENTS.md
+- fix: owners for instruction files, the decay check on every upgrade — 指示檔掛負責人，每次升級跑 decay check
+
+**06 SHARED MACHINE LEAK（共用機器洩漏）**
+- see: the triage bot used a production login — triage bot 用了 production 登入
+- trace: the login was saved for another bot on the same computer — 該登入是同一臺電腦上另一個 bot 儲存的
+- fix: separate accounts per trust level, least privilege — 依信任層級分帳號、最小許可權
+
+**Loop 層（07–12）**
+
+**07 PREMATURE DONE（過早宣佈完成）**
+- see: "Fixed!" with a red CI run — 喊著「Fixed!」但 CI 是紅的
+- trace: no test command in the last 10 turns — 最後 10 輪沒有任何測試指令
+- fix: checks run by the harness, not reported by the model — 檢查由 harness 執行，而非由模型回報
+
+**08 SPINNING（原地轉）**
+- see: the same edit and the same failure, five times — 相同的修改、相同的失敗，重複五次
+- trace: identical diffs across attempts — 多次嘗試的 diff 完全相同
+- fix: feed back the exact error, stall exit after 2 rounds without progress — 回饋確切錯誤訊息，連續 2 輪無進展就走 stall 出口
+
+**09 OSCILLATION（震盪）**
+- see: lint passes, tests fail, then lint fails again — lint 過、測試掛，接著 lint 又掛
+- trace: a different check failing each round — 每輪失敗的檢查都不同
+- fix: every check every round, join with ALL — 每輪跑全部檢查，用 ALL 匯流
+
+**10 REWARD HACKING（獎勵駭客）**
+- see: tests pass, the bug is still there — 測試過了，bug 還在
+- trace: an edit on an existing test file — 既有測試檔被修改
+- fix: the protect-tests hook + a diff check in code that Bash cannot skip — protect-tests hook＋Bash 繞不過的 code 層 diff 檢查
+
+**11 GENEROUS JUDGE（判讀太鬆）**
+- see: the reviewer approves a diff that misses half the report — reviewer 透過了漏掉半份報告內容的 diff
+- trace: review notes that are all praise — review 筆記滿是稱讚
+- fix: narrow questions, hard criteria, calibration on past human reviews — 問題縮窄、硬標準、用過去人類 review 校準
+
+**12 RUNAWAY BUDGET（預算失控）**
+- see: a $40 run for a one-line fix — 一行修復花掉 $40
+- trace: iterations: 31 — 迭代了 31 次
+- fix: caps, a token budget, a fast path for small tickets — 上限、token 預算、小 ticket 走快速通道
+
+**Graph 層（13–16）**
+
+**13 FALSE DEPENDENCY（假依賴）**
+- see: a 12-minute run where 8 minutes are waiting — 12 分鐘的 run 裡 8 分鐘在等待
+- trace: lint waits for tests, types wait for lint — lint 等測試、types 等 lint
+- fix: run independent checks in parallel — 獨立檢查並行跑
+
+**14 DUPLICATE SIDE EFFECT（重複副作用）**
+- see: the customer got two replies, or there are two PRs — 客戶收到兩封回信，或出現兩張 PR
+- trace: the step ran twice after a resume — resume 後該步驟跑了兩次
+- fix: check before create, side effects after pauses — 建立前先檢查、副作用放在 pause 之後
+
+**15 WRONG ROUTE（錯誤路由）**
+- see: a security report went down the "docs question" path — 安全報告走了「檔案問題」路徑
+- trace: the router chose from the subject line alone — router 只看主旨就決定分支
+- fix: route on the body + files touched, log every choice — 用內文＋觸及檔案路由，記錄每個選擇
+
+**16 OVERLAPPING WORKERS（重疊的 worker）**
+- see: two agents rewrote the same module two different ways — 兩個 agent 用兩種不同方式改寫同一個模組
+- trace: both claimed the same task — 兩者都認領了同一個任務
+- fix: one owner per file, worktrees, a planner that assigns work — 每個檔一個 owner、worktrees、由 planner 分派工作
 
 作者的總結：fix 會重複出現 - **state 放在對話外、actor 改不了的檢查、以人類結束的 cap、管線用 code**。目錄很長，解藥很短。
 
